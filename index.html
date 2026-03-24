@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Daily Wellness Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Points -->
+        <header>
+            <div class="header-content">
+                <h1>🌟 Daily Tracker</h1>
+                <div class="points-display">
+                    <div class="total-points">
+                        <span class="points-label">Total Points</span>
+                        <span class="points-value" id="totalPoints">0</span>
+                    </div>
+                    <div class="today-points">
+                        <span class="points-label">Today</span>
+                        <span class="points-value" id="todayPoints">0</span>
+                    </div>
+                    <div class="streak">
+                        <span class="points-label">🔥 Streak</span>
+                        <span class="points-value" id="streak">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Date Navigation -->
+        <div class="date-nav">
+            <button id="prevDay" class="nav-btn">◀</button>
+            <div class="current-date" id="currentDate"></div>
+            <button id="nextDay" class="nav-btn">▶</button>
+        </div>
+
+        <!-- Progress Summary -->
+        <div class="progress-summary">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">0/13 completed</div>
+        </div>
+
+        <!-- Activities List -->
+        <div class="activities-section">
+            <h2>Today's Activities</h2>
+            <div class="activities-list" id="activitiesList"></div>
+        </div>
+
+        <!-- Calendar View -->
+        <div class="calendar-section">
+            <h2>Your Calendar</h2>
+            <div class="calendar-nav">
+                <button id="prevMonth" class="nav-btn">◀</button>
+                <div class="month-year" id="monthYear"></div>
+                <button id="nextMonth" class="nav-btn">▶</button>
+            </div>
+            <div class="calendar" id="calendar"></div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <h2>Your Progress</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="completionRate">0%</div>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bestStreak">0</div>
+                    <div class="stat-label">Best Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalDays">0</div>
+                    <div class="stat-label">Days Active</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="celebration-modal">
+        <div class="celebration-content">
+            <button class="close-btn" onclick="closeCelebration()">×</button>
+            <h2 id="celebrationTitle"></h2>
+            <p id="celebrationMessage"></p>
+            <div class="chant-box">
+                <p id="celebrationChant"></p>
+            </div>
+            <button class="celebrate-btn" onclick="closeCelebration()">Awesome! 🎉</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
